@@ -1,0 +1,28 @@
+<!-- frontend/src/app/app.component.html -->
+<div class="app-container">
+  <header class="app-header">
+    <h1>🏥 Medical Transcription System</h1>
+    <!-- <p>AI-Powered Voice Recording and Medical Summary Generation</p> -->
+  </header>
+
+  <main class="app-main">
+    <!-- Recorder Section -->
+    <section class="section" *ngIf="!showSummary">
+      <app-recorder (transcriptComplete)="onTranscriptComplete($event)"></app-recorder>
+    </section>
+
+    <!-- Summary Section -->
+    <section class="section" *ngIf="showSummary">
+      <div class="back-button-container">
+        <button (click)="startNewSession()" class="btn btn-back">
+          <span class="icon">←</span> Start New Recording
+        </button>
+      </div>
+      <app-summary [transcript]="currentTranscript"></app-summary>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Powered by AWS Transcribe Medical & OpenAI GPT-4</p>
+  </footer>
+</div>

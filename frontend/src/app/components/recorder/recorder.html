@@ -1,0 +1,177 @@
+<!-- frontend/src/app/components/recorder/recorder.component.html -->
+<!-- <div class="recorder-container">
+  <div class="header">
+    <h2>Medical Voice Recorder</h2>
+    <p class="subtitle">Record patient information for automatic transcription and summary</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <strong>Error:</strong> {{ errorMessage }}
+  </div>
+
+  <div class="controls">
+    <button 
+      *ngIf="!isRecording" 
+      (click)="startRecording()" 
+      class="btn btn-start"
+      [disabled]="isRecording">
+      <span class="icon">🎤</span> Start Recording
+    </button>
+
+    <button 
+      *ngIf="isRecording" 
+      (click)="stopRecording()" 
+      class="btn btn-stop">
+      <span class="icon">⏹️</span> Stop Recording
+    </button>
+
+    <button 
+      *ngIf="!isRecording && transcript" 
+      (click)="startFresh()" 
+      class="btn btn-secondary">
+      <span class="icon">🔄</span> Start Fresh
+    </button>
+  </div>
+
+  <div *ngIf="isRecording" class="recording-indicator">
+    <div class="pulse"></div>
+    <span>Recording in progress...</span>
+  </div>
+
+  <div *ngIf="isRecording || currentTranscript" class="transcription-box">
+    <h3>Real-time Transcription</h3>
+    <div class="transcription-content">
+      {{ currentTranscript || 'Waiting for speech...' }}
+    </div>
+  </div>
+
+  <div *ngIf="!isRecording && transcript" class="transcript-editor">
+    <h3>Edit Transcript</h3>
+    <textarea 
+      [(ngModel)]="transcript" 
+      class="transcript-textarea"
+      placeholder="Your transcript will appear here..."
+      rows="10">
+    </textarea>
+    
+    <button 
+      (click)="submitTranscript()" 
+      class="btn btn-primary"
+      [disabled]="!transcript.trim()">
+      <span class="icon">✨</span> Generate Summary
+    </button>
+  </div>
+
+  <div class="instructions" *ngIf="!isRecording && !transcript">
+    <h3>Instructions</h3>
+    <ol>
+      <li>Click "Start Recording" and allow microphone access</li>
+      <li>Speak clearly and mention patient information</li>
+      <li>Include: Patient name, age, complaints, medications, assessment, care plan, and follow-up tasks</li>
+      <li>Click "Stop Recording" when finished</li>
+      <li>Review and edit the transcript if needed</li>
+      <li>Click "Generate Summary" to create structured medical summary</li>
+    </ol>
+  </div>
+</div> -->
+
+<!-- frontend/src/app/components/recorder/recorder.component.html -->
+<div class="recorder-container">
+  <div class="header">
+    <h2>Medical Voice Recorder</h2>
+    <p class="subtitle">Record patient information for automatic transcription and summary</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <strong>Error:</strong> {{ errorMessage }}
+  </div>
+
+  <div class="controls">
+    <button 
+      *ngIf="!isRecording" 
+      (click)="startRecording()" 
+      class="btn btn-start"
+      [disabled]="isRecording">
+      <span class="icon">🎤</span> Start Recording
+    </button>
+
+    <button 
+      *ngIf="isRecording" 
+      (click)="stopRecording()" 
+      class="btn btn-stop">
+      <span class="icon">⏹️</span> Stop Recording
+    </button>
+
+    <button 
+      *ngIf="!isRecording && fullTranscript" 
+      (click)="startFresh()" 
+      class="btn btn-secondary">
+      <span class="icon">🔄</span> Start Fresh
+    </button>
+  </div>
+
+  <div *ngIf="isRecording" class="recording-indicator">
+    <div class="pulse"></div>
+    <span>Recording in progress... Speak clearly</span>
+  </div>
+
+  <div *ngIf="isRecording" class="transcription-box">
+    <h3>
+      <span class="live-badge">🔴 LIVE</span> Real-time Transcription
+    </h3>
+    <div class="transcription-content">
+      <!-- <span class="final-text">{{ finalTranscript }}</span>
+      
+      <span *ngIf="finalTranscript && partialTranscript"> </span>
+      
+      <span class="partial-text" *ngIf="partialTranscript">{{ partialTranscript.substring(finalTranscript.length) }}</span> -->
+      <span class="final-text">{{ displayTranscript }}</span>
+      
+      <span class="cursor">|</span>
+      
+      <!-- <span *ngIf="!finalTranscript && !partialTranscript" class="waiting-text">
+        Listening... Start speaking -->
+      <!-- </span> -->
+    </div>
+  </div>
+
+  <div *ngIf="!isRecording && fullTranscript" class="transcript-editor">
+    <h3>Edit Transcript</h3>
+    <textarea 
+      [(ngModel)]="fullTranscript" 
+      class="transcript-textarea"
+      placeholder="Your transcript will appear here..."
+      rows="10">
+    </textarea>
+    
+    <button 
+      (click)="submitTranscript()" 
+      class="btn btn-primary"
+      [disabled]="!fullTranscript.trim()">
+      <span class="icon">✨</span> Generate Summary
+    </button>
+  </div>
+
+  <!-- <div class="instructions" *ngIf="!isRecording && !fullTranscript">
+    <h3>Instructions</h3>
+    <ol>
+      <li>Click "Start Recording" and allow microphone access</li>
+      <li>Speak clearly - transcription appears in real-time as you speak</li>
+      <li>Include: Patient name, age, complaints, medications, assessment, care plan, and follow-up tasks</li>
+      <li>Pause briefly between sentences for better accuracy</li>
+      <li>Click "Stop Recording" when finished</li>
+      <li>Review and edit the transcript if needed</li>
+      <li>Click "Generate Summary" to create structured medical summary</li>
+    </ol>
+    
+    <div class="tip-box">
+      <strong>💡 Tips for Best Results:</strong>
+      <ul>
+        <li><strong>Green text</strong> = Confirmed transcription</li>
+        <li><strong>Gray italic</strong> = Currently being transcribed</li>
+        <li>Speak at a normal pace with brief pauses</li>
+        <li>Record in a quiet environment</li>
+      </ul>
+    </div>
+  </div> -->
+</div>

@@ -1,0 +1,71 @@
+<!-- frontend/src/app/components/summary/summary.component.html -->
+<div class="summary-container">
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    <strong>Error:</strong> {{ errorMessage }}
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isGenerating" class="loading-state">
+    <div class="spinner"></div>
+    <p>Generating medical summary with AI...</p>
+  </div>
+
+  <!-- Summary Display -->
+  <div *ngIf="summary && !isGenerating" class="summary-display">
+    <div class="summary-header">
+      <h2>Medical Summary</h2>
+      <button 
+        (click)="exportToDocx()" 
+        class="btn btn-export"
+        [disabled]="isExporting">
+        <span class="icon">📄</span> 
+        {{ isExporting ? 'Exporting...' : 'Export to DOCX' }}
+      </button>
+    </div>
+
+    <div class="summary-content">
+      <!-- Patient Name -->
+      <div class="summary-section">
+        <h3>Patient Name</h3>
+        <p>{{ summary.patientName }}</p>
+      </div>
+
+      <!-- Age -->
+      <div class="summary-section">
+        <h3>Age</h3>
+        <p>{{ summary.age }}</p>
+      </div>
+
+      <!-- Chief Complaints & Observations -->
+      <div class="summary-section">
+        <h3>Chief Complaints & Observations</h3>
+        <p>{{ summary.chiefComplaintsAndObservations }}</p>
+      </div>
+
+      <!-- Medications -->
+      <div class="summary-section">
+        <h3>Medications</h3>
+        <p>{{ summary.medications }}</p>
+      </div>
+
+      <!-- Assessment -->
+      <div class="summary-section">
+        <h3>Assessment</h3>
+        <p>{{ summary.assessment }}</p>
+      </div>
+
+      <!-- Care Plan -->
+      <div class="summary-section">
+        <h3>Care Plan</h3>
+        <p>{{ summary.carePlan }}</p>
+      </div>
+
+      <!-- Pending Follow-Up Tasks -->
+      <div class="summary-section">
+        <h3>Pending Follow-Up Tasks</h3>
+        <p>{{ summary.pendingFollowUpTasks }}</p>
+      </div>
+    </div>
+  </div>
+</div>
